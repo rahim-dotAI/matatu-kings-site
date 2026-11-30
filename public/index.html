@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matatu Kings – Play Matatu online | Download for Android</title>
+<meta name="description" content="Matatu Kings is the classic Matatu card game on your phone. Play free against real players, practise against the computer, or play for cash. Download the Android app.">
+<meta name="theme-color" content="#050a2e">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matatu Kings – Play. Outsmart. Rule the road.">
+<meta property="og:description" content="The classic Matatu card game on your phone. Play free, challenge real players, or play for cash. Download for Android.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Matatu Kings","operatingSystem":"ANDROID","applicationCategory":"GameApplication","description":"The classic Matatu card game on your phone. Play free against real players, practise against the computer, or play for cash.","offers":{"@type":"Offer","price":"0","priceCurrency":"UGX"}}
+</script>
+<script>document.documentElement.className='js'</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050a2e; --ink:#f5f7ff; --muted:#aab4e8; --line:rgba(255,255,255,.12);
+  --gold1:#ffe066; --gold2:#ffc107; --gold3:#ff9800;
+  --violet:#7c3aed; --blue:#2f6bff; --pink:#ff3d9a; --cyan:#22d3ee; --green:#22c55e;
+  --glass:rgba(255,255,255,.055);
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:10px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60rem 40rem at 88% -8%,rgba(124,58,237,.50),transparent 62%),
+  radial-gradient(52rem 38rem at -12% 18%,rgba(47,107,255,.38),transparent 62%),
+  radial-gradient(46rem 30rem at 50% 112%,rgba(255,61,154,.24),transparent 62%),
+  linear-gradient(180deg,#050a2e,#070c3a 45%,#050a2e)}
+.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.sparks i{position:absolute;width:var(--s);height:var(--s);background:var(--c);transform:rotate(45deg);opacity:.0;border-radius:2px;animation:twinkle var(--d) ease-in-out var(--delay) infinite;box-shadow:0 0 10px var(--c)}
+@keyframes twinkle{0%,100%{opacity:0;transform:rotate(45deg) scale(.6)}50%{opacity:.85;transform:rotate(45deg) scale(1)}}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(5,10,46,.62);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;font-size:1.05rem;line-height:1}
+.brand img{width:38px;height:38px;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.brand b{color:var(--gold2)}
+.links{display:none;margin-left:auto;gap:26px}
+.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .15s}
+.links a:hover{color:#fff}
+.nav .btn{margin-left:auto}
+@media(min-width:860px){.links{display:flex}.nav .btn{margin-left:0}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:800;border-radius:16px;transition:transform .15s,box-shadow .2s,filter .2s;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn svg{flex:none}
+.btn-gold{color:#2b1a00;background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 48%,var(--gold3) 100%);box-shadow:0 10px 28px rgba(255,160,0,.34),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-gold:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 16px 36px rgba(255,160,0,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-gold:active{transform:translateY(1px)}
+.btn-sm{padding:10px 18px;font-size:.92rem;border-radius:13px}
+.btn-xl{padding:14px 26px 14px 18px;font-size:1.18rem;text-align:left;line-height:1.15}
+.btn-xl .ico{width:46px;height:46px;border-radius:14px;background:rgba(43,26,0,.14);display:grid;place-items:center}
+.btn-xl small{display:block;font-weight:700;font-size:.8rem;opacity:.72;margin-top:3px}
+.btn-xl::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out 1.2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn-ghost{color:#fff;background:var(--glass);border:1px solid var(--line);padding:14px 20px;font-weight:700}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(34px,6vw,84px) 0 clamp(40px,7vw,90px)}
+.hero .wrap{display:grid;gap:clamp(28px,5vw,60px);align-items:center}
+@media(min-width:980px){.hero .wrap{grid-template-columns:1fr 1.1fr}.stage{margin-right:-3%}h1{font-size:clamp(3rem,5.5vw,4.8rem)}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-weight:700;font-size:.82rem;color:#dfe5ff}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.22);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,.06)}}
+h1{margin:18px 0 18px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.028em;line-height:.93;font-size:clamp(2.7rem,10.4vw,5.6rem);text-shadow:0 5px 0 rgba(0,0,0,.28)}
+h1 span{display:block}
+h1 .grad{background:linear-gradient(180deg,#fff2a8,var(--gold2) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 rgba(120,60,0,.55))}
+.lead{font-size:clamp(1.02rem,2.4vw,1.2rem);color:var(--muted);max-width:34em;margin:0 0 26px}
+.lead b{color:#fff;font-weight:700}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta-note{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
+.cta-note b{color:#fff}
+.ios-only,.desk-only{display:none}
+[data-os=ios] .ios-only{display:block}
+[data-os=ios] .cta-row .btn-gold{opacity:.55}
+@media(min-width:900px){[data-os=desktop] .desk-only{display:block}}
+.chips{display:flex;flex-wrap:wrap;gap:10px 18px;margin:22px 0 0;padding:0;list-style:none;color:#d7defa;font-weight:600;font-size:.92rem}
+.chips li{display:flex;align-items:center;gap:8px}
+.chips svg{color:var(--green)}
+
+/* device stage */
+.stage{position:relative;perspective:1400px;padding:clamp(14px,3.5vw,34px) clamp(8px,2vw,24px)}
+.glow{position:absolute;inset:-4% -2%;background:radial-gradient(closest-side,rgba(124,58,237,.9),rgba(47,107,255,.5) 52%,transparent 78%);filter:blur(42px)}
+.device{position:relative;z-index:1;border-radius:clamp(22px,3.6vw,42px);padding:clamp(7px,1.2vw,13px);background:linear-gradient(145deg,#2d3678,#090e32 42%,#1d2563);box-shadow:0 44px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16) inset,0 0 80px rgba(124,58,237,.35);transform:rotateY(var(--ry,-10deg)) rotateX(var(--rx,4deg)) rotateZ(-1deg);transition:transform .25s ease-out}
+.screen{border-radius:clamp(15px,2.5vw,30px);overflow:hidden;background:#000;aspect-ratio:1400/590}
+.screen img{width:100%;height:100%;object-fit:cover}
+.cam{position:absolute;left:clamp(2px,.45vw,5px);top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#060a24;box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+.fl{position:absolute;z-index:3;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5));animation:bob 6.5s ease-in-out infinite}
+.fl-win{left:-1%;bottom:-3%;width:31%;transform:rotate(-7deg)}
+.fl-back{top:-1%;right:0;width:13.5%;transform:rotate(11deg);animation-delay:-2s}
+.fl-a{left:2%;top:-2%;width:15%;transform:rotate(-12deg);animation-delay:-4s}
+.fl-b{right:-1%;bottom:2%;width:14%;transform:rotate(9deg);animation-delay:-1s}
+@keyframes bob{50%{translate:0 -10px}}
+
+/* playing cards (css) */
+.pc{position:relative;aspect-ratio:5/7;background:linear-gradient(160deg,#fff,#eef1ff);border-radius:11px;color:#14172e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pc.red{color:#d8123f}
+.pc .r{position:absolute;left:9%;top:6%;font-weight:900;font-size:clamp(15px,2.1vw,26px);line-height:1;text-align:center}
+.pc .r svg{display:block;width:.8em;height:.8em;margin:.08em auto 0;fill:currentColor}
+.pc .r.b{left:auto;top:auto;right:9%;bottom:6%;transform:rotate(180deg)}
+.pc .big{position:absolute;inset:0;display:grid;place-items:center}
+.pc .big svg{width:46%;fill:currentColor;filter:drop-shadow(0 2px 0 rgba(0,0,0,.08))}
+.pc.joker{background:linear-gradient(160deg,#fff,#f3ecff);color:#6d28d9}
+.pc.joker .big svg{display:none}
+.pc.joker .big span{font-size:clamp(2rem,6vw,3.6rem);filter:drop-shadow(0 2px 0 rgba(0,0,0,.12))}
+.pc.joker .r{font-size:clamp(7px,1vw,10px);writing-mode:vertical-rl;letter-spacing:.12em}
+.pc.joker .r.b{display:none}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.section{padding:clamp(52px,7.5vw,92px) 0;scroll-margin-top:60px}
+.kicker{display:inline-block;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--gold2);margin-bottom:12px}
+h2{margin:0 0 14px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(1.9rem,5.6vw,3.2rem)}
+.sub{color:var(--muted);font-size:clamp(1rem,2vw,1.12rem);max-width:40em;margin:0 0 clamp(28px,4vw,48px)}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.feat{grid-template-columns:1fr}
+@media(min-width:640px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.feat{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;padding:26px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,200,40,.45);box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,200,40,.15)}
+.card h3{margin:16px 0 6px;font-size:1.18rem;font-weight:800;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.ico-box{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.3)}
+.i-gold{background:linear-gradient(145deg,#ffcf33,#ff8f00);color:#2b1a00}
+.i-green{background:linear-gradient(145deg,#38d96b,#0f9d4a)}
+.i-violet{background:linear-gradient(145deg,#9b6bff,#5b21b6)}
+.i-blue{background:linear-gradient(145deg,#4d8dff,#1d4ed8)}
+.i-pink{background:linear-gradient(145deg,#ff6bb5,#c01a73)}
+.i-cyan{background:linear-gradient(145deg,#37e1f2,#0891b2)}
+
+/* card powers */
+.powers{display:grid;gap:clamp(14px,2.4vw,24px);grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.powers{grid-template-columns:repeat(4,1fr)}}
+.power{text-align:left}
+.power .pc{width:min(100%,150px);margin:0 auto 14px;transition:transform .3s cubic-bezier(.2,.9,.3,1.4);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.power:hover .pc{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+.power:nth-child(even):hover .pc{transform:translateY(-8px) rotate(3deg) scale(1.04)}
+.power .tag{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);white-space:nowrap;padding:3px 11px;border-radius:999px;font-weight:900;font-size:.8rem;color:#2b1a00;background:linear-gradient(180deg,var(--gold1),var(--gold3));box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.power h3{margin:18px 0 4px;font-size:1.05rem;font-weight:800;text-align:center}
+.power p{margin:0;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* screens */
+.shots{display:grid;gap:clamp(16px,3vw,28px);grid-template-columns:1fr}
+@media(min-width:860px){.shots{grid-template-columns:1fr 1fr;align-items:center}.shots .span2{grid-column:1/-1;max-width:900px;margin-inline:auto;width:100%}}
+figure{margin:0}
+figcaption{margin-top:12px;color:var(--muted);font-size:.95rem;text-align:center}
+figcaption b{color:#fff}
+.frame{border-radius:clamp(16px,2.4vw,28px);padding:clamp(5px,.8vw,9px);background:linear-gradient(145deg,#2d3678,#090e32 45%,#1d2563);box-shadow:0 24px 56px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14) inset;transition:transform .3s}
+.frame:hover{transform:translateY(-4px)}
+.frame img{border-radius:clamp(11px,1.8vw,20px);width:100%}
+.themes{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.themes{grid-template-columns:repeat(4,1fr)}}
+.theme{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;transition:transform .25s}
+.theme:hover{transform:translateY(-4px) scale(1.02)}
+.theme img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.theme span{position:absolute;left:10px;bottom:8px;font-weight:800;font-size:.82rem;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.win-wrap{display:grid;place-items:center}
+.win-wrap img{width:min(100%,430px);filter:drop-shadow(0 24px 40px rgba(255,170,0,.25))}
+
+/* install */
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:30px 26px 26px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;top:-18px;left:22px;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:1.25rem;color:#2b1a00;background:linear-gradient(180deg,var(--gold1),var(--gold3));box-shadow:0 8px 18px rgba(255,160,0,.4)}
+.steps h3{margin:6px 0 6px;font-size:1.15rem}
+.steps p{margin:0;color:var(--muted);font-size:.96rem}
+.callout{margin-top:28px;border-radius:var(--r);border:1px solid rgba(255,200,40,.35);background:linear-gradient(180deg,rgba(255,196,7,.10),rgba(255,196,7,.03));padding:4px 22px}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 0;font-weight:700;font-size:1.04rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;border-right:3px solid var(--gold2);border-bottom:3px solid var(--gold2);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details .ans{padding:0 0 20px;color:var(--muted);max-width:50em}
+details .ans p{margin:0 0 10px}
+details .ans ol,details .ans ul{margin:0;padding-left:1.2em}
+details .ans li{margin:6px 0}
+details .ans b{color:#fff}
+details .ans a{color:var(--gold2)}
+.faq{border-radius:var(--r);border:1px solid var(--line);background:var(--glass);padding:4px 26px}
+.sha{font:600 .78rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;background:rgba(0,0,0,.3);padding:10px 12px;border-radius:10px;color:#cfd8ff;margin-top:8px}
+
+/* final cta */
+.final{padding:clamp(40px,7vw,80px) 0 clamp(60px,9vw,110px)}
+.band{position:relative;overflow:hidden;border-radius:34px;padding:clamp(30px,6vw,64px);background:
+  radial-gradient(40rem 20rem at 100% 0,rgba(255,61,154,.35),transparent 60%),
+  radial-gradient(34rem 22rem at 0 100%,rgba(47,107,255,.45),transparent 60%),
+  linear-gradient(135deg,#1c1670,#3a1a8a 55%,#5a1d8f);border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.5);display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.band{grid-template-columns:1.2fr auto}}
+.band h2{font-size:clamp(2rem,6vw,3.6rem)}
+.band p{color:#dcd6ff;margin:0 0 24px;max-width:30em}
+.qr{display:none;background:#fff;border-radius:22px;padding:16px;text-align:center;color:#14172e;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.qr svg{display:block;width:176px;height:176px}
+.qr p{margin:10px 0 0;color:#14172e;font-weight:800;font-size:.9rem;max-width:176px}
+@media(min-width:900px){.qr{display:block}}
+.band .crown{position:absolute;right:-30px;top:-30px;width:150px;opacity:.12;transform:rotate(14deg);pointer-events:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:42px 0 calc(42px + 70px);background:rgba(0,0,0,.18)}
+@media(min-width:900px){footer{padding-bottom:42px}}
+.foot{display:grid;gap:28px}
+@media(min-width:800px){.foot{grid-template-columns:1.2fr 1fr}}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px;align-content:flex-start}
+.foot nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.foot nav a:hover{color:#fff}
+.fine{color:#8e99d1;font-size:.84rem;margin:18px 0 0;max-width:62em}
+.fine b{color:#c9d2ff}
+
+/* mobile dock + toast */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:20px;background:rgba(10,15,60,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.dock.show{transform:none}
+.dock img{width:42px;height:42px;border-radius:12px}
+.dock div{line-height:1.2;font-weight:800;min-width:0}
+.dock div small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+.dock .btn{margin-left:auto;padding:12px 20px}
+@media(min-width:900px){.dock{display:none}}
+.toast{position:fixed;z-index:70;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;width:min(440px,100% - 28px);padding:14px 18px;border-radius:16px;background:#fff;color:#14172e;font-weight:600;font-size:.95rem;box-shadow:0 20px 50px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast a{color:#b36b00;font-weight:800;margin-left:6px}
+@media(min-width:900px){.toast{bottom:28px}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .device{transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+ <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 1.5L20.5 12 12 22.5 3.5 12z"/></symbol>
+ <symbol id="s-spade" viewBox="0 0 24 24"><path d="M12 1.8C9.6 5 4 8.8 4 13.6c0 2.7 2 4.4 4.3 4.4 1.3 0 2.4-.5 3.1-1.4-.1 1.9-.9 3.5-2.3 5.1h5.8c-1.4-1.6-2.2-3.2-2.3-5.1.7.9 1.8 1.4 3.1 1.4 2.3 0 4.3-1.7 4.3-4.4C20 8.8 14.4 5 12 1.8z"/></symbol>
+ <symbol id="s-club" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.6"/><circle cx="6.8" cy="14" r="4.6"/><circle cx="17.2" cy="14" r="4.6"/><circle cx="12" cy="11.6" r="3.6"/><path d="M11 12h2c0 4 .8 6.6 2.6 9.3H8.4C10.2 18.6 11 16 11 12z"/></symbol>
+</svg>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Matatu Kings home"><img src="assets/icon-96.webp" width="38" height="38" alt=""><span>Matatu <b>Kings</b></span></a>
+  <nav class="links" aria-label="Main">
+   <a href="#features">Why play</a><a href="#cards">Card powers</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#install" data-download download><span>Download</span></a>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+ <div class="sparks" id="sparks" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="copy">
+   <span class="eyebrow rv"><i class="dot"></i> Free to play &middot; Android</span>
+   <h1 class="rv" style="--d:.05s"><span>Play.</span><span>Outsmart.</span><span class="grad">Rule the road.</span></h1>
+   <p class="lead rv" style="--d:.12s"><b>Matatu Kings</b> is the classic Matatu card game on your phone. Practise for free, play real people online, or put some cash on the line.</p>
+   <div class="cta-row rv" style="--d:.18s" id="heroCta">
+    <a class="btn btn-gold btn-xl" href="#install" data-download download><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span>Download for Android<small>Android APK · <span data-version>v1.0.0</span><span data-size-wrap hidden> · <span data-size></span></span> · Free</small></span></a>
+    <a class="btn btn-ghost" href="#install">How to install</a>
+   </div>
+   <p class="cta-note ios-only">Matatu Kings is for <b>Android phones</b> for now. Open this page on an Android phone to download.</p>
+   <p class="cta-note desk-only">On a computer? <b>Scan the QR code</b> at the bottom of this page with your phone.</p>
+   <ul class="chips rv" style="--d:.24s">
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Free to play</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> MTN &amp; Airtel Money</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Cash matches 21+</li>
+   </ul>
+  </div>
+  <div class="stage rv" style="--d:.1s" id="stage">
+   <div class="glow"></div>
+   <div class="device" id="device"><div class="screen"><img src="assets/lobby.webp" width="1400" height="590" alt="Matatu Kings home screen: Play Game, Play Online, Play for Cash and Leaderboard, with a neon matatu minibus at night"></div><span class="cam"></span></div>
+   <img class="fl fl-win" src="assets/win.webp" width="900" height="600" alt="" loading="lazy">
+   <img class="fl fl-back" src="assets/card-back.webp" width="360" height="518" alt="" loading="lazy">
+   <div class="fl fl-a"><div class="pc" aria-hidden="true"><span class="r">A<svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span><span class="r b">A<svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span></div></div>
+   <div class="fl fl-b"><div class="pc red" aria-hidden="true"><span class="r">K<svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span><span class="r b">K<svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <div class="wrap">
+  <div class="center"><span class="kicker">Why Matatu Kings</span>
+  <h2>Your game. Your pace.</h2>
+  <p class="sub">Whether you are here to learn, to relax or to win, there is a table waiting for you.</p></div>
+  <div class="grid feat"><article class="card rv" style="--d:0.00s"><div class="ico-box i-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.6"/></svg></div><h3>Play online, free</h3><p>Match up with real players and play for the love of the game. No money needed.</p></article>
+<article class="card rv" style="--d:0.07s"><div class="ico-box i-gold"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7.5" ry="3.5"/><path d="M4.5 7v5c0 1.9 3.4 3.5 7.5 3.5s7.5-1.6 7.5-3.5V7"/><path d="M4.5 12v5c0 1.9 3.4 3.5 7.5 3.5s7.5-1.6 7.5-3.5v-5"/></svg></div><h3>Play for cash</h3><p>Pick a stake from 200 to 5,000 shs, play a quick match and the winner takes both stakes. Adults 21+ only.</p></article>
+<article class="card rv" style="--d:0.14s"><div class="ico-box i-blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg></div><h3>Mobile money deposits</h3><p>Add money to your wallet with MTN or Airtel Mobile Money. The amount you choose is what lands in your wallet.</p></article>
+<article class="card rv" style="--d:0.21s"><div class="ico-box i-violet"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 2.8v6c0 4.6-3.1 8.2-7.5 9.6-4.4-1.4-7.5-5-7.5-9.6v-6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.9"/></svg></div><h3>Fair, server-run matches</h3><p>Online matches are run on our server, so every player gets exactly the same rules.</p></article>
+<article class="card rv" style="--d:0.28s"><div class="ico-box i-cyan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M12 5V2.5M9 21h6M12 17v4"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="15" cy="11" r="1.2" fill="currentColor"/></svg></div><h3>Practise anytime</h3><p>Challenge the computer to learn the tricks and sharpen your game before you play people.</p></article>
+<article class="card rv" style="--d:0.35s"><div class="ico-box i-pink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5v1.5a3 3 0 0 0 3 3M16.5 6h3v1.5a3 3 0 0 1-3 3M12 14v3.5M8.5 21h7M9.5 17.5h5"/></svg></div><h3>Leaderboard &amp; tables</h3><p>Climb the leaderboard and pick your look: Emerald, Royal, Ruby or Sapphire tables.</p></article></div>
+ </div>
+</section>
+
+<section class="section" id="cards">
+ <div class="wrap">
+  <div class="center"><span class="kicker">Know your cards</span>
+  <h2>Eight cards that change the game</h2>
+  <p class="sub">Learn these and you will already be ahead of most players. The full rules are always one tap away inside the app.</p></div>
+  <div class="powers"><div class="power rv" style="--d:0.00s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc red" aria-hidden="true"><span class="r">2<svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span><span class="r b">2<svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span></div><span class="tag">+2</span></div><h3>Pick 2</h3><p>Your opponent picks two cards, or stacks a 2 to pass it on.</p></div>
+<div class="power rv" style="--d:0.06s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc" aria-hidden="true"><span class="r">3<svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span><span class="r b">3<svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span></div><span class="tag">+3</span></div><h3>Pick 3</h3><p>Three cards for your opponent. Stack a 3 to pass it on.</p></div>
+<div class="power rv" style="--d:0.12s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc joker" aria-hidden="true"><span class="r">JOKER</span><span class="big"><span>&#9733;</span></span></div><span class="tag">+5</span></div><h3>Joker</h3><p>Five cards for your opponent. The hardest hit in the deck.</p></div>
+<div class="power rv" style="--d:0.18s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc red" aria-hidden="true"><span class="r">8<svg class="su" aria-hidden="true"><use href="#s-diamond"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-diamond"/></svg></span><span class="r b">8<svg class="su" aria-hidden="true"><use href="#s-diamond"/></svg></span></div><span class="tag">Skip</span></div><h3>Skip</h3><p>Your opponent loses their turn and you play again.</p></div>
+<div class="power rv" style="--d:0.24s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc" aria-hidden="true"><span class="r">J<svg class="su" aria-hidden="true"><use href="#s-club"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-club"/></svg></span><span class="r b">J<svg class="su" aria-hidden="true"><use href="#s-club"/></svg></span></div><span class="tag">Again</span></div><h3>Jack</h3><p>Play again straight away.</p></div>
+<div class="power rv" style="--d:0.30s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc red" aria-hidden="true"><span class="r">A<svg class="su" aria-hidden="true"><use href="#s-diamond"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-diamond"/></svg></span><span class="r b">A<svg class="su" aria-hidden="true"><use href="#s-diamond"/></svg></span></div><span class="tag">Suit</span></div><h3>Ace</h3><p>Play it on anything, then choose which suit comes next.</p></div>
+<div class="power rv" style="--d:0.36s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc" aria-hidden="true"><span class="r">A<svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span><span class="r b">A<svg class="su" aria-hidden="true"><use href="#s-spade"/></svg></span></div><span class="tag">Shield</span></div><h3>Ace of Spades</h3><p>Blocks any penalty, even a Joker. Otherwise it plays like a normal Ace.</p></div>
+<div class="power rv" style="--d:0.42s"><div style="position:relative;width:min(100%,150px);margin:0 auto"><div class="pc red" aria-hidden="true"><span class="r">7<svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span><span class="big"><svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span><span class="r b">7<svg class="su" aria-hidden="true"><use href="#s-heart"/></svg></span></div><span class="tag">Cut</span></div><h3>Cut 7</h3><p>The 7 of the cut suit ends the round. Lowest hand wins.</p></div></div>
+ </div>
+</section>
+
+<section class="section" id="screens">
+ <div class="wrap">
+  <div class="center"><span class="kicker">See it in action</span>
+  <h2>Built for the phone, built to look good</h2>
+  <p class="sub">Landscape tables, big clear cards and fast, smooth play.</p></div>
+  <div class="shots">
+   <figure class="rv span2"><div class="frame"><img src="assets/lobby.webp" width="1400" height="590" alt="Matatu Kings home screen" loading="lazy"></div><figcaption><b>Home.</b> Play the computer, play online, play for cash, or check the leaderboard.</figcaption></figure>
+   <figure class="rv"><div class="frame"><img src="assets/start.webp" width="1400" height="652" alt="Matatu Kings welcome screen with Login and Sign Up" loading="lazy"></div><figcaption><b>Sign up in seconds</b> and start playing straight away.</figcaption></figure>
+   <figure class="rv" style="--d:.1s"><div class="win-wrap"><img src="assets/win.webp" width="900" height="600" alt="You win screen with a golden trophy" loading="lazy"></div><figcaption><b>Win big.</b> Celebrate every victory.</figcaption></figure>
+  </div>
+  <div class="center" style="margin-top:clamp(40px,6vw,70px)"><span class="kicker">Pick your table</span><h2 style="font-size:clamp(1.5rem,4vw,2.2rem)">Four looks, one great game</h2></div>
+  <div class="themes" style="margin-top:22px"><div class="theme rv" style="--d:0.00s"><img src="assets/theme-emerald.webp" alt="Emerald table theme" width="640" height="298" loading="lazy"><span>Emerald</span></div>
+<div class="theme rv" style="--d:0.07s"><img src="assets/theme-royal.webp" alt="Royal table theme" width="640" height="298" loading="lazy"><span>Royal</span></div>
+<div class="theme rv" style="--d:0.14s"><img src="assets/theme-ruby.webp" alt="Ruby table theme" width="640" height="298" loading="lazy"><span>Ruby</span></div>
+<div class="theme rv" style="--d:0.21s"><img src="assets/theme-sapphire.webp" alt="Sapphire table theme" width="640" height="298" loading="lazy"><span>Sapphire</span></div></div>
+ </div>
+</section>
+
+<section class="section" id="install">
+ <div class="wrap">
+  <div class="center"><span class="kicker">Get started</span>
+  <h2>Install in three taps</h2>
+  <p class="sub">Matatu Kings is installed straight from this website. It takes about a minute.</p></div>
+  <ol class="steps">
+   <li class="rv"><h3>Download the app</h3><p>Tap the gold <b>Download for Android</b> button. The file is a few tens of megabytes, so use Wi&#8209;Fi if you can.</p></li>
+   <li class="rv" style="--d:.08s"><h3>Open the file</h3><p>When it finishes, tap the download notification (or find <b>matatu-kings.apk</b> in your Downloads). If Android asks, allow your browser to <b>install unknown apps</b>.</p></li>
+   <li class="rv" style="--d:.16s"><h3>Install and play</h3><p>Tap <b>Install</b>, then <b>Open</b>. Sign up, choose a table and deal yourself in.</p></li>
+  </ol>
+  <div class="callout rv">
+   <details open>
+    <summary>Android says the file is blocked or unsafe?</summary>
+    <div class="ans">
+     <p>That is normal for any app installed outside the Play Store. Android is simply asking you to confirm. Only ever download Matatu Kings from this website.</p>
+     <ol>
+      <li><b>Chrome says &ldquo;this type of file can harm your device&rdquo;:</b> tap <b>Download anyway</b> (or <b>Keep</b>).</li>
+      <li><b>&ldquo;For your security, your phone is not allowed to install unknown apps from this source&rdquo;:</b> tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back and tap <b>Install</b>.</li>
+      <li><b>Play Protect shows a warning:</b> tap <b>More details</b> then <b>Install anyway</b>.</li>
+     </ol>
+    </div>
+   </details>
+   <details id="shaBox" hidden>
+    <summary>Check the file fingerprint (advanced)</summary>
+    <div class="ans"><p>Want to be sure the file is untouched? Its SHA&#8209;256 fingerprint is:</p><div class="sha" data-sha></div></div>
+   </details>
+   <details>
+    <summary>Not enough space or the install fails?</summary>
+    <div class="ans"><p>Free up some storage and try again. If you already have an older copy that will not update, uninstall it first. Your account and wallet stay safe because they live online, not on your phone.</p></div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="wrap" style="max-width:860px">
+  <div class="center"><span class="kicker">Questions</span><h2>Good to know</h2></div>
+  <div class="faq rv" style="margin-top:34px">
+   <details open><summary>Is Matatu Kings free?</summary><div class="ans"><p>Yes. Downloading the app and playing free matches costs nothing. Cash matches are optional.</p></div></details>
+   <details><summary>Who can play for cash?</summary><div class="ans"><p>Only adults aged <b>21 or older</b>, and only where playing for money is legal. Free play is for ages 13 and up. Cash matches are decided by cards and skill, and you can lose money, so only play with money you can afford to lose.</p></div></details>
+   <details><summary>How do deposits and withdrawals work?</summary><div class="ans"><p>You add money to your wallet with <b>MTN or Airtel Mobile Money</b> and it arrives once the payment is confirmed. When you play a cash match, you and your opponent each put in the same stake and the winner takes both. Withdrawals are requested in the app and checked and paid by our team, so they are <b>not instant</b>.</p></div></details>
+   <details><summary>Is this the official download?</summary><div class="ans"><p>Yes. This website is the official place to get Matatu Kings. Please do not install the app from links sent by other people.</p></div></details>
+   <details><summary>How do I update the app?</summary><div class="ans"><p>Most updates arrive automatically inside the app. When a bigger update needs a new install, the new version will be published on this page.</p></div></details>
+   <details><summary>Is there an iPhone version?</summary><div class="ans"><p>Not yet. Matatu Kings is for Android phones for now.</p></div></details>
+   <details><summary>How do I delete my account?</summary><div class="ans"><p>You can request it any time on the <a data-legal="deleteAccount" href="https://matatu-kings-legal.vercel.app/delete-account">delete account page</a>. Your account must have no money in the wallet and no match or withdrawal in progress.</p></div></details>
+   <details id="supportBox" hidden><summary>Still need help?</summary><div class="ans"><p>Contact us: <a data-support-email href="#"></a><span data-support-wa-wrap hidden> &middot; WhatsApp <a data-support-wa href="#"></a></span></p></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="final" id="get">
+ <div class="wrap">
+  <div class="band rv">
+   <img class="crown" src="assets/icon-192.webp" alt="" width="150" height="150" loading="lazy">
+   <div>
+    <h2>Ready to rule the road?</h2>
+    <p>Download Matatu Kings, grab a seat at the table and show them how it is done.</p>
+    <a class="btn btn-gold btn-xl" href="#install" data-download download><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span>Download for Android<small>Android APK · <span data-version>v1.0.0</span><span data-size-wrap hidden> · <span data-size></span></span> · Free</small></span></a>
+   </div>
+   <div class="qr" id="qrBox" hidden><div id="qr" role="img" aria-label="QR code that opens this page on your phone"></div><p>Scan with your phone to download</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <a class="brand" href="#top"><img src="assets/icon-96.webp" width="38" height="38" alt=""><span>Matatu <b>Kings</b></span></a>
+    <p class="fine"><b>Play responsibly.</b> Cash matches are for adults aged 21 or older, in places where playing for money is allowed. You can lose money, so only play with money you can afford to lose. Free play is for ages 13 and up.</p>
+   </div>
+   <nav aria-label="Legal">
+    <a data-legal="privacy" href="https://matatu-kings-legal.vercel.app/privacy">Privacy Policy</a>
+    <a data-legal="terms" href="https://matatu-kings-legal.vercel.app/terms">Terms &amp; Conditions</a>
+    <a data-legal="deleteAccount" href="https://matatu-kings-legal.vercel.app/delete-account">Delete account</a>
+    <a href="#install">Install help</a>
+   </nav>
+  </div>
+  <p class="fine">&copy; <span id="yr">2026</span> Matatu Kings. All rights reserved. Playing cards and game art are original to Matatu Kings.</p>
+ </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+ <img src="assets/icon-96.webp" width="42" height="42" alt="">
+ <div>Matatu Kings<small>Free &middot; Android</small></div>
+ <a class="btn btn-gold btn-sm" href="#install" data-download download><span>Download</span></a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/qrcode.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DEFAULTS = {
+    version: '1.0.0', apkUrl: '', apkSizeMb: null, minAndroid: '7.0', sha256: '',
+    support: { email: '', whatsapp: '' },
+    legal: {
+      privacy: 'https://matatu-kings-legal.vercel.app/privacy',
+      terms: 'https://matatu-kings-legal.vercel.app/terms',
+      deleteAccount: 'https://matatu-kings-legal.vercel.app/delete-account'
+    }
+  };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---- platform ---- */
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  document.documentElement.setAttribute('data-os', isIOS ? 'ios' : isAndroid ? 'android' : 'desktop');
+
+  /* ---- toast ---- */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(html, ms) {
+    toastEl.innerHTML = html;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 7000);
+  }
+
+  /* ---- config ---- */
+  var cfg = DEFAULTS;
+  function merge(a, b) {
+    var o = {}, k;
+    for (k in a) o[k] = a[k];
+    for (k in b) o[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k]) ? merge(a[k], b[k]) : b[k];
+    return o;
+  }
+  function apply() {
+    $$('[data-version]').forEach(function (n) { n.textContent = 'v' + cfg.version; });
+    if (cfg.apkSizeMb) {
+      $$('[data-size]').forEach(function (n) { n.textContent = cfg.apkSizeMb + ' MB'; });
+      $$('[data-size-wrap]').forEach(function (n) { n.hidden = false; });
+    }
+    $$('[data-download]').forEach(function (a) { if (cfg.apkUrl) a.setAttribute('href', cfg.apkUrl); });
+    $$('[data-legal]').forEach(function (a) { var u = cfg.legal[a.getAttribute('data-legal')]; if (u) a.setAttribute('href', u); });
+    if (cfg.sha256) { $('#shaBox').hidden = false; $('[data-sha]').textContent = cfg.sha256; }
+    var s = cfg.support || {};
+    if (s.email || s.whatsapp) {
+      $('#supportBox').hidden = false;
+      var m = $('[data-support-email]');
+      if (s.email) { m.textContent = s.email; m.href = 'mailto:' + s.email; } else { m.parentNode.removeChild(m); }
+      if (s.whatsapp) {
+        var w = $('[data-support-wa]');
+        w.textContent = s.whatsapp; w.href = 'https://wa.me/' + String(s.whatsapp).replace(/[^0-9]/g, '');
+        $('[data-support-wa-wrap]').hidden = false;
+      }
+    }
+  }
+  apply();
+  try {
+    fetch('config.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) { cfg = merge(DEFAULTS, j); apply(); } }).catch(function () {});
+  } catch (e) {}
+
+  /* ---- download buttons ---- */
+  $$('[data-download]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!cfg.apkUrl) {
+        e.preventDefault();
+        toast('The download link is not set yet. Add <b>apkUrl</b> in <b>config.json</b>.');
+        return;
+      }
+      if (isIOS) {
+        e.preventDefault();
+        toast('Matatu Kings is for <b>Android phones</b> for now. Open this page on an Android phone.');
+        return;
+      }
+      toast('Download started. When it finishes, open the file and tap <b>Install</b>.<a href="#install">Install help</a>', 9000);
+    });
+  });
+
+  /* ---- sparkles ---- */
+  var sp = $('#sparks');
+  if (sp && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var colors = ['#ffd54a', '#7c3aed', '#2f6bff', '#ff3d9a', '#22d3ee', '#22c55e'];
+    for (var i = 0; i < 26; i++) {
+      var el = document.createElement('i'), size = 4 + Math.random() * 7;
+      el.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;--s:' + size.toFixed(1) +
+        'px;--c:' + colors[i % colors.length] + ';--d:' + (3 + Math.random() * 4).toFixed(1) + 's;--delay:-' + (Math.random() * 6).toFixed(1) + 's';
+      sp.appendChild(el);
+    }
+  }
+
+  /* ---- tilt the phone with the pointer (mouse only) ---- */
+  var stage = $('#stage'), device = $('#device');
+  if (stage && device && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      device.style.setProperty('--ry', (-10 + x * 12).toFixed(2) + 'deg');
+      device.style.setProperty('--rx', (4 - y * 10).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', function () { device.style.removeProperty('--ry'); device.style.removeProperty('--rx'); });
+  }
+
+  /* ---- reveal on scroll ---- */
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    rv.forEach(function (n) { io.observe(n); });
+  } else { rv.forEach(function (n) { n.classList.add('in'); }); }
+
+  /* ---- mobile dock appears once the hero button has scrolled away ---- */
+  var dock = $('#dock'), heroCta = $('#heroCta');
+  if (dock && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var gone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+      dock.classList.toggle('show', gone);
+      dock.setAttribute('aria-hidden', gone ? 'false' : 'true');
+    }).observe(heroCta);
+  }
+
+  /* ---- QR code for desktop visitors ---- */
+  try {
+    if (typeof qrcode === 'function' && !isAndroid && !isIOS) {
+      var q = qrcode(0, 'M'); q.addData(location.href.split('#')[0]); q.make();
+      $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      $('#qrBox').hidden = false;
+    }
+  } catch (e) {}
+
+  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

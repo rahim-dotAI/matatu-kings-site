@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "apkUrl": "",
+  "apkSizeMb": null,
+  "sha256": "",
+  "support": { "email": "", "whatsapp": "" },
+  "legal": {
+    "privacy": "https://matatu-kings-legal.vercel.app/privacy",
+    "terms": "https://matatu-kings-legal.vercel.app/terms",
+    "deleteAccount": "https://matatu-kings-legal.vercel.app/delete-account"
+  }
+}

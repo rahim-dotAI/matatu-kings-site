@@ -1,0 +1,46 @@
+# When you publish a release with an APK attached, update the website's download link, version, size and
+# fingerprint automatically. Cloudflare Pages then republishes the site by itself (about a minute).
+name: Update website from release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to use (leave empty for the latest release)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-config
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update public/config.json from the release
+        env:
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/update_config.py
+
+      - name: Save the change
+        run: |
+          if git diff --quiet -- public/config.json; then
+            echo "config.json is already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/config.json
+            git commit -m "Website: offer the new APK [skip ci]"
+            git push
+          fi
