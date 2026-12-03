@@ -1,6 +1,7 @@
 # Behaviour tests for the download site (needs: pip install playwright; python3 -m playwright install chromium).
 # Run from the repo root: python3 tools/test_site.py
 import json, shutil, subprocess, tempfile, time, os, sys
+from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 
 ANDROID = 'Mozilla/5.0 (Linux; Android 13; SM-A135F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36'
@@ -82,7 +83,43 @@ try:
     check('desktop: no script errors', not pg.errs, str(pg.errs))
     pg.keyboard.press('Tab'); check('keyboard: first Tab goes to "Skip to content"', pg.evaluate('document.activeElement.className') == 'skip')
 
-    # ---- 5. config.json missing entirely -> sensible defaults, no crash
+    # ---- 5. download tracking (the Supabase tracker is simulated)
+    TRACKER = 'https://tracker.test/functions/v1/download'
+    write_cfg({'version': '1.0.0', 'apkUrl': TRACKER, 'trackDownloads': True})
+    def tracker(pg, avail=True):
+        seen = []
+        def handler(route, request):
+            if 'info=1' in request.url:
+                route.fulfill(status=200, headers={'access-control-allow-origin': '*', 'content-type': 'application/json'},
+                              body=json.dumps({'available': avail, 'version': '3.4.5' if avail else None, 'sizeMb': 41 if avail else None}))
+            else:
+                seen.append(request.url)
+                route.fulfill(status=200, headers={'content-type': 'application/octet-stream', 'content-disposition': 'attachment; filename="matatu-kings.apk"'}, body=b'PK\x03\x04fake')
+        pg.context.route('https://tracker.test/**', handler)
+        return seen
+    pg = page(ANDROID); seen = tracker(pg); pg.goto(URL, wait_until='networkidle'); pg.wait_for_timeout(600)
+    hero = pg.inner_text('#heroCta')
+    check('tracking: version and size are read from the tracker', 'v3.4.5' in hero and '41 MB' in hero, hero)
+    check('tracking: the page tells visitors what is recorded', 'IP address' in pg.inner_text('.fine-note') and pg.is_visible('.fine-note a'))
+    with pg.expect_download() as dl: pg.click('#heroCta [data-download]')
+    qs = parse_qs(urlparse(seen[-1]).query)
+    check('tracking: the download request carries an anonymous visitor id', len(qs.get('vid', [''])[0]) >= 32, str(qs))
+    check('tracking: ... plus screen size, language and timezone', all(k in qs for k in ('scr', 'lang', 'tz')), str(qs))
+    check('tracking: the file still downloads normally', dl.value.suggested_filename == 'matatu-kings.apk')
+    vid1 = qs['vid'][0]
+    pg.reload(wait_until='networkidle'); pg.wait_for_timeout(500)
+    with pg.expect_download() as dl2: pg.click('#heroCta [data-download]')
+    check('tracking: the visitor id is the same on the next visit', parse_qs(urlparse(seen[-1]).query)['vid'][0] == vid1)
+    check('tracking: no script errors', not pg.errs, str(pg.errs))
+    pg = page(ANDROID); seen = tracker(pg, avail=False); pg.goto(URL, wait_until='networkidle'); pg.wait_for_timeout(600)
+    pg.click('#heroCta [data-download]'); pg.wait_for_timeout(300)
+    check('tracking: nothing uploaded yet -> friendly message, and no request is sent to the tracker', 'not uploaded' in pg.inner_text('#toast') and not seen, str(seen))
+    pg = page(ANDROID); tracker(pg); pg.goto(URL + '?dl=unavailable', wait_until='networkidle'); pg.wait_for_timeout(400)
+    check('tracking: the tracker can send people back with a message', 'not available' in pg.inner_text('#toast'))
+    pg = page(ANDROID); tracker(pg); pg.goto(URL + '?dl=busy', wait_until='networkidle'); pg.wait_for_timeout(400)
+    check('tracking: too-many-downloads message', 'downloaded a lot' in pg.inner_text('#toast'))
+
+    # ---- 6. config.json missing entirely -> sensible defaults, no crash
     os.remove(os.path.join(site, 'config.json'))
     pg = page(ANDROID); pg.goto(URL, wait_until='networkidle'); pg.wait_for_timeout(300)
     check('config.json missing: page still works with defaults', 'v1.0.0' in pg.inner_text('#heroCta') and not [e for e in pg.errs if '404' not in e], str(pg.errs))

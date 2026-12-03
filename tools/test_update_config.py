@@ -36,8 +36,8 @@ def check(name, cond, extra=""):
 tmp = tempfile.mkdtemp(); cfgpath = os.path.join(tmp, "config.json")
 ORIGINAL = {"version": "1.0.0", "apkUrl": "", "apkSizeMb": None, "sha256": "", "support": {"email": "me@x.com", "whatsapp": ""},
             "legal": {"privacy": "https://p", "terms": "https://t", "deleteAccount": "https://d"}}
-def run(tag="", repo="o/r"):
-    json.dump(ORIGINAL, open(cfgpath, "w"), indent=2)
+def run(tag="", repo="o/r", extra=None):
+    json.dump({**ORIGINAL, **(extra or {})}, open(cfgpath, "w"), indent=2)
     env = dict(os.environ, REPO=repo, TAG=tag, CONFIG_PATH=cfgpath, GITHUB_API=BASE, GH_TOKEN="")
     p = subprocess.run([sys.executable, "tools/update_config.py"], env=env, capture_output=True, text=True)
     return p, json.load(open(cfgpath))
@@ -57,6 +57,11 @@ p, c = run("v8")
 check("a release without an APK fails with a clear message", p.returncode == 1 and "no .apk" in p.stdout and c == ORIGINAL, p.stdout)
 p, c = run("v404")
 check("a missing release is a calm no-op, not a failure", p.returncode == 0 and "No release found" in p.stdout and c == ORIGINAL, p.stdout)
+
+p, c = run("v1.2.3", extra={"trackDownloads": True, "apkUrl": "https://tracker.example/download"})
+check("tracking ON: the button keeps the tracker address", p.returncode == 0 and c["apkUrl"] == "https://tracker.example/download", p.stdout)
+check("tracking ON: version, size and fingerprint are still updated", c["version"] == "1.2.3" and c["apkSizeMb"] == 3 and c["sha256"] == SHA)
+check("tracking ON: the release link is printed for pasting into Supabase", f"{BASE}/dl/matatu-kings.apk" in p.stdout and "external_url" in p.stdout, p.stdout)
 
 # the workflow file is valid YAML and wired to the right things
 try:

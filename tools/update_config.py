@@ -3,6 +3,8 @@
 
 Reads the release (the one named in TAG, or the latest), finds the .apk attached to it, downloads it once to
 measure its size and SHA-256 fingerprint, and writes version / apkUrl / apkSizeMb / sha256 / updated into config.json.
+When config.json has "trackDownloads": true, apkUrl is left alone (the button must keep going through the tracker);
+the release link is printed so it can be pasted into Supabase.
 Everything else in config.json (support contacts, legal links) is left untouched.
 
 Environment: REPO (owner/name), TAG (optional), GH_TOKEN (optional), CONFIG_PATH (default public/config.json),
@@ -70,14 +72,20 @@ def main() -> int:
     with open(CONFIG, encoding="utf-8") as f:
         cfg = json.load(f)
     cfg["version"] = str(release["tag_name"]).lstrip("vV")
-    cfg["apkUrl"] = apk["browser_download_url"]
+    tracking = bool(cfg.get("trackDownloads"))
+    if not tracking:
+        cfg["apkUrl"] = apk["browser_download_url"]
     cfg["apkSizeMb"] = max(1, round(size / 1048576))
     cfg["sha256"] = sha.hexdigest()
     cfg["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     with open(CONFIG, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"::notice::Website now offers {apk['name']} ({cfg['apkSizeMb']} MB, version {cfg['version']}).")
+    if tracking:
+        print("::notice::Download tracking is ON, so the website button keeps using the tracker. To serve this release, "
+              "paste this link into Supabase (table apk_settings, column external_url): " + apk["browser_download_url"])
+    else:
+        print(f"::notice::Website now offers {apk['name']} ({cfg['apkSizeMb']} MB, version {cfg['version']}).")
     return 0
 
 

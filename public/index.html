@@ -88,6 +88,8 @@ h1 .grad{background:linear-gradient(180deg,#fff2a8,var(--gold2) 55%,var(--gold3)
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cta-note{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
 .cta-note b{color:#fff}
+.fine-note{max-width:34em;font-size:.8rem;opacity:.9}
+.fine-note a{color:var(--gold2)}
 .ios-only,.desk-only{display:none}
 [data-os=ios] .ios-only{display:block}
 [data-os=ios] .cta-row .btn-gold{opacity:.55}
@@ -286,6 +288,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 calc(42px + 70px);backgro
    <ul class="chips rv" style="--d:.24s">
     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Free to play</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> MTN &amp; Airtel Money</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Cash matches 21+</li>
    </ul>
+   <p class="cta-note fine-note rv" style="--d:.3s">When you download, we count it and record your IP address and basic device details, to prevent abuse and to see how many people use the app. <a data-legal="privacy" href="https://matatu-kings-legal.vercel.app/privacy">Privacy Policy</a></p>
   </div>
   <div class="stage rv" style="--d:.1s" id="stage">
    <div class="glow"></div>
@@ -388,6 +391,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 calc(42px + 70px);backgro
    <details><summary>Who can play for cash?</summary><div class="ans"><p>Only adults aged <b>21 or older</b>, and only where playing for money is legal. Free play is for ages 13 and up. Cash matches are decided by cards and skill, and you can lose money, so only play with money you can afford to lose.</p></div></details>
    <details><summary>How do deposits and withdrawals work?</summary><div class="ans"><p>You add money to your wallet with <b>MTN or Airtel Mobile Money</b> and it arrives once the payment is confirmed. When you play a cash match, you and your opponent each put in the same stake and the winner takes both. Withdrawals are requested in the app and checked and paid by our team, so they are <b>not instant</b>.</p></div></details>
    <details><summary>Is this the official download?</summary><div class="ans"><p>Yes. This website is the official place to get Matatu Kings. Please do not install the app from links sent by other people.</p></div></details>
+   <details><summary>What do you record when I download?</summary><div class="ans"><p>We count each download and record your <b>IP address</b>, your country, your browser, your phone model and Android version as your browser reports them, and a random anonymous visitor ID kept on your phone. We use this to prevent abuse and to understand how many people download the app. Read the <a data-legal="privacy" href="https://matatu-kings-legal.vercel.app/privacy">Privacy Policy</a> for details.</p></div></details>
    <details><summary>How do I update the app?</summary><div class="ans"><p>Most updates arrive automatically inside the app. When a bigger update needs a new install, the new version will be published on this page.</p></div></details>
    <details><summary>Is there an iPhone version?</summary><div class="ans"><p>Not yet. Matatu Kings is for Android phones for now.</p></div></details>
    <details><summary>How do I delete my account?</summary><div class="ans"><p>You can request it any time on the <a data-legal="deleteAccount" href="https://matatu-kings-legal.vercel.app/delete-account">delete account page</a>. Your account must have no money in the wallet and no match or withdrawal in progress.</p></div></details>
@@ -441,7 +445,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 calc(42px + 70px);backgro
 (function () {
   'use strict';
   var DEFAULTS = {
-    version: '1.0.0', apkUrl: '', apkSizeMb: null, minAndroid: '7.0', sha256: '',
+    version: '1.0.0', apkUrl: '', trackDownloads: false, apkSizeMb: null, minAndroid: '7.0', sha256: '',
     support: { email: '', whatsapp: '' },
     legal: {
       privacy: 'https://matatu-kings-legal.vercel.app/privacy',
@@ -497,10 +501,48 @@ footer{border-top:1px solid var(--line);padding:42px 0 calc(42px + 70px);backgro
     }
   }
   apply();
+
+  /* ---- download tracking: an anonymous visitor id + device details travel with the download request ---- */
+  var vid = '';
+  try {
+    vid = localStorage.getItem('mk_vid') || '';
+    if (!vid) {
+      vid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+      localStorage.setItem('mk_vid', vid);
+    }
+  } catch (e) {}
+  var hints = {};
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).then(function (h) { hints = h || {}; }, function () {});
+    }
+  } catch (e) {}
+  function trackedUrl(base) {
+    var q = [];
+    function add(k, v) { if (v) q.push(k + '=' + encodeURIComponent(String(v).slice(0, 100))); }
+    add('vid', vid); add('m', hints.model); add('pv', hints.platformVersion);
+    add('scr', screen.width + 'x' + screen.height + '@' + (window.devicePixelRatio || 1));
+    add('lang', navigator.language);
+    try { add('tz', Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+    return base + (base.indexOf('?') < 0 ? '?' : '&') + q.join('&');
+  }
+  var available = null; // from the tracker: null = not known yet, true/false = is an APK on offer
+  function loadInfo() {
+    if (!cfg.trackDownloads || !cfg.apkUrl) return;
+    fetch(cfg.apkUrl + (cfg.apkUrl.indexOf('?') < 0 ? '?' : '&') + 'info=1').then(function (r) { return r.json(); }).then(function (i) {
+      available = !!i.available;
+      if (i.version) cfg.version = i.version;
+      if (i.sizeMb) cfg.apkSizeMb = i.sizeMb;
+      apply();
+    }).catch(function () {});
+  }
   try {
     fetch('config.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j) { cfg = merge(DEFAULTS, j); apply(); } }).catch(function () {});
+      .then(function (j) { if (j) { cfg = merge(DEFAULTS, j); apply(); loadInfo(); } }).catch(function () {});
   } catch (e) {}
+  // The tracker sends people back here with ?dl=... when it cannot serve the file.
+  var dlMsg = (location.search.match(/[?&]dl=([a-z]+)/) || [])[1];
+  if (dlMsg) toast(dlMsg === 'busy' ? 'You have downloaded a lot in the last hour. Please try again a little later.' : 'The app file is not available right now. Please try again soon.', 12000);
 
   /* ---- download buttons ---- */
   $$('[data-download]').forEach(function (a) {
@@ -514,6 +556,14 @@ footer{border-top:1px solid var(--line);padding:42px 0 calc(42px + 70px);backgro
         e.preventDefault();
         toast('Matatu Kings is for <b>Android phones</b> for now. Open this page on an Android phone.');
         return;
+      }
+      if (cfg.trackDownloads) {
+        if (available === false) {
+          e.preventDefault();
+          toast('The app file is not uploaded yet. Please check back soon.');
+          return;
+        }
+        a.setAttribute('href', trackedUrl(cfg.apkUrl));
       }
       toast('Download started. When it finishes, open the file and tap <b>Install</b>.<a href="#install">Install help</a>', 9000);
     });
