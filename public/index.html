@@ -155,7 +155,10 @@ h2{margin:0 0 14px;font-weight:900;font-style:italic;text-transform:uppercase;le
 @media(min-width:720px){.powers{grid-template-columns:repeat(4,1fr)}}
 .power{text-align:left}
 .power .pc{position:relative;width:min(100%,150px);margin:0 auto 14px;aspect-ratio:5/7;perspective:900px;background:none;box-shadow:none}
-.power .pc-flipper{position:absolute;inset:0;transform:rotateY(var(--scroll-turn,0deg));transform-style:preserve-3d;will-change:transform}
+.power .pc{opacity:var(--drop-opacity,1);transition:opacity .18s linear}
+.power .pc-flipper{position:absolute;inset:0;transform:translate3d(var(--drop-x,0px),var(--drop-y,0px),0) rotateZ(var(--drop-angle,0deg)) scale(var(--drop-scale,1));transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
+.power .pc-face{backface-visibility:visible}
+.power .pc-back{display:none!important}
 .power .pc-face{position:absolute;inset:0;overflow:hidden;border-radius:11px;backface-visibility:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.18)}
 .power .pc-front{background:linear-gradient(160deg,#fff,#eef1ff)}
 .power .pc-back{transform:rotateY(180deg);display:grid;place-items:center;padding:7%;background:radial-gradient(ellipse at center,rgba(255,221,115,.18),transparent 54%),repeating-linear-gradient(45deg,transparent 0 7px,rgba(255,224,102,.13) 7px 9px),repeating-linear-gradient(-45deg,#111d46 0 7px,#18295b 7px 14px);border:1px solid #e8c56a}
@@ -778,28 +781,37 @@ body{background:#050b2b}
     stage.addEventListener('pointerleave', function () { device.style.removeProperty('--ry'); device.style.removeProperty('--rx'); });
   }
 
-  /* ---- each card row flips as it scrolls through; earlier rows finish front-side-up as the next row arrives ---- */
+  /* ---- slow side-drop on scroll; reverses naturally when scrolling upward ---- */
   var powerCards = $$('.power .pc');
-  var cardTurnFrame = 0;
-  function updateCardTurns() {
-    cardTurnFrame = 0;
+  var cardDropFrame = 0;
+  function updateCardDrops() {
+    cardDropFrame = 0;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var vh = window.innerHeight || document.documentElement.clientHeight || 700;
-    powerCards.forEach(function (card) {
-      var top = card.getBoundingClientRect().top;
-      /* Start as a row enters the lower part of the screen; complete before it has fully passed. */
-      var progress = Math.max(0, Math.min(1, ((vh * .82) - top) / (vh * 1.05)));
-      var angle = progress * 360;
-      card.style.setProperty('--scroll-turn', angle.toFixed(1) + 'deg');
+    powerCards.forEach(function (card, index) {
+      var rect = card.getBoundingClientRect();
+      /* Begin as the card passes the upper third; finish gradually as it moves beyond the viewport. */
+      var progress = Math.max(0, Math.min(1, ((vh * .34) - rect.top) / (vh * .92)));
+      var side = index % 2 === 0 ? -1 : 1;
+      var angle = progress * 78 * side;
+      var x = progress * 150 * side;
+      var y = progress * 34;
+      var scale = 1 - progress * .22;
+      var opacity = 1 - progress;
+      card.style.setProperty('--drop-angle', angle.toFixed(2) + 'deg');
+      card.style.setProperty('--drop-x', x.toFixed(1) + 'px');
+      card.style.setProperty('--drop-y', y.toFixed(1) + 'px');
+      card.style.setProperty('--drop-scale', scale.toFixed(3));
+      card.style.setProperty('--drop-opacity', opacity.toFixed(3));
     });
   }
-  function requestCardTurnUpdate() {
-    if (!cardTurnFrame) cardTurnFrame = window.requestAnimationFrame(updateCardTurns);
+  function requestCardDropUpdate() {
+    if (!cardDropFrame) cardDropFrame = window.requestAnimationFrame(updateCardDrops);
   }
   if (powerCards.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', requestCardTurnUpdate, { passive: true });
-    window.addEventListener('resize', requestCardTurnUpdate);
-    updateCardTurns();
+    window.addEventListener('scroll', requestCardDropUpdate, { passive: true });
+    window.addEventListener('resize', requestCardDropUpdate);
+    updateCardDrops();
   }
 
   /* ---- reveal on scroll ---- */
