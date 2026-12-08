@@ -344,6 +344,42 @@ details .ans a{color:#e7bd68}
 }
 @media(prefers-reduced-motion:reduce){.burst-coin{display:none!important}}
 
+
+/* ---------- midnight glass visual refresh ---------- */
+:root{
+  --bg:#050b2b; --ink:#f5f7ff; --muted:#b9c7f4; --line:rgba(190,210,255,.20);
+  --gold1:#fff0a3; --gold2:#ffc928; --gold3:#ff9d00;
+  --violet:#8b35ff; --blue:#1768ff; --pink:#d52cff; --cyan:#18d5ff; --green:#18d94f;
+  --glass:rgba(9,18,66,.46); --r:22px;
+}
+body{background:#050b2b}
+.bg{
+ background:
+  radial-gradient(60rem 40rem at 88% -8%,rgba(24,104,255,.30),transparent 62%),
+  radial-gradient(52rem 38rem at -12% 18%,rgba(137,39,255,.24),transparent 62%),
+  radial-gradient(46rem 30rem at 50% 112%,rgba(255,201,40,.12),transparent 62%),
+  linear-gradient(180deg,#030724 0%,#07113e 46%,#030724 100%);
+}
+.nav{background:rgba(3,8,38,.70);border-bottom-color:rgba(173,196,255,.22)}
+.brand b,.kicker{color:var(--gold2)}
+.eyebrow,.card,.steps li,.faq,.dock{
+ background:linear-gradient(145deg,rgba(28,48,112,.55),rgba(8,15,54,.46));
+ border-color:rgba(177,199,255,.24);
+ backdrop-filter:blur(20px) saturate(145%);
+ -webkit-backdrop-filter:blur(20px) saturate(145%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 48px rgba(0,0,0,.24);
+}
+.card:hover{border-color:rgba(255,201,40,.55);box-shadow:0 24px 50px rgba(0,0,0,.38),0 0 24px rgba(255,201,40,.08)}
+.device,.frame{background:linear-gradient(145deg,#4263c7,#10194b 42%,#5a2a9c);box-shadow:0 36px 80px rgba(0,0,0,.55),0 0 0 1px rgba(190,210,255,.28) inset,0 0 60px rgba(40,102,255,.16)}
+.glow{background:radial-gradient(closest-side,rgba(23,104,255,.35),rgba(139,53,255,.20) 52%,transparent 78%)}
+.band{background:radial-gradient(40rem 20rem at 100% 0,rgba(24,104,255,.28),transparent 60%),radial-gradient(34rem 22rem at 0 100%,rgba(139,53,255,.24),transparent 60%),linear-gradient(135deg,rgba(15,30,90,.92),rgba(8,14,52,.94) 55%,rgba(45,20,94,.92));border-color:rgba(190,210,255,.24)}
+.dock{background:rgba(5,12,52,.84);border-color:rgba(190,210,255,.26)}
+.i-violet{background:linear-gradient(145deg,#c04dff,#7025d8)}
+.i-blue{background:linear-gradient(145deg,#4d9bff,#174ce8)}
+.i-green{background:linear-gradient(145deg,#42f879,#00a83e)}
+.i-pink{background:linear-gradient(145deg,#ff6bdf,#c51bea)}
+.i-cyan{background:linear-gradient(145deg,#4deaff,#087eea)}
+
 </style>
 </head>
 <body id="top">
