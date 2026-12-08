@@ -778,23 +778,18 @@ body{background:#050b2b}
     stage.addEventListener('pointerleave', function () { device.style.removeProperty('--ry'); device.style.removeProperty('--rx'); });
   }
 
-  /* ---- slow card flip, starting only after the first two cards have passed ---- */
+  /* ---- each card row flips as it scrolls through; earlier rows finish front-side-up as the next row arrives ---- */
   var powerCards = $('.power .pc');
-  var powersSection = $('#cards');
   var cardTurnFrame = 0;
   function updateCardTurns() {
     cardTurnFrame = 0;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !powersSection || powerCards.length < 3) return;
-    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var sectionTop = powersSection.getBoundingClientRect().top + scrollY;
-    var sectionBottom = powersSection.getBoundingClientRect().bottom + scrollY;
-    var firstTwo = $('.power', powersSection).slice(0, 2);
-    var triggerY = firstTwo.length ? firstTwo[firstTwo.length - 1].getBoundingClientRect().bottom + scrollY : sectionTop;
-    var startY = Math.max(sectionTop, triggerY);
-    var endY = Math.max(startY + (window.innerHeight || 700) * 3.5, sectionBottom);
-    var progress = Math.max(0, Math.min(1, (scrollY - startY) / (endY - startY)));
-    var angle = progress * 360;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 700;
     powerCards.forEach(function (card) {
+      var top = card.getBoundingClientRect().top;
+      /* Start as a row enters the lower part of the screen; complete before it has fully passed. */
+      var progress = Math.max(0, Math.min(1, ((vh * .82) - top) / (vh * 1.05)));
+      var angle = progress * 360;
       card.style.setProperty('--scroll-turn', angle.toFixed(1) + 'deg');
     });
   }
