@@ -449,21 +449,6 @@ body{background:#050b2b}
    </ul>
    <p class="cta-note fine-note rv" style="--d:.3s">When you download, we count it and record your IP address and basic device details, to prevent abuse and to see how many people use the app. <a data-legal="privacy" href="https://matatu-kings-legal.vercel.app/privacy">Privacy Policy</a></p>
   </div>
-  <div class="stage rv" style="--d:.1s" id="stage" aria-label="Matatu Kings card table artwork">
-   <div class="table-scene">
-    <div class="scene-grid" aria-hidden="true"></div><div class="scene-glow" aria-hidden="true"></div>
-    <div class="scene-head"><span class="scene-mark">PLAY AND WIN</span><span class="scene-live"><i></i> THE TABLE IS OPEN</span></div>
-    <div class="coin-stack coin-stack-left" aria-hidden="true"><i>UGX</i><i>UGX</i><i>UGX</i></div>
-    <div class="coin-stack coin-stack-right" aria-hidden="true"><i>UGX</i><i>UGX</i><i>UGX</i></div>
-    <div class="hero-cards" aria-hidden="true">
-     <div class="hero-card hero-card-back"><span class="back-seal">UGX</span><small>MATATU KINGS</small></div>
-     <div class="hero-card hero-card-left"><span class="hero-index">7 <b>♦</b></span><span class="hero-suit">♦</span><span class="hero-index bottom">7 <b>♦</b></span></div>
-     <div class="hero-card hero-card-main"><span class="hero-index">A <b>♠</b></span><span class="hero-suit">♠</span><span class="hero-index bottom">A <b>♠</b></span></div>
-     <div class="hero-card hero-card-right"><span class="hero-index">K <b>♥</b></span><span class="hero-suit">♥</span><span class="hero-index bottom">K <b>♥</b></span></div>
-    </div>
-    <div class="scene-foot"><span>THE CLASSIC MATATU CARD GAME</span><span class="scene-chip">CARDS <b>·</b> STRATEGY <b>·</b> GLORY</span></div>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -793,17 +778,23 @@ body{background:#050b2b}
     stage.addEventListener('pointerleave', function () { device.style.removeProperty('--ry'); device.style.removeProperty('--rx'); });
   }
 
-  /* ---- card faces turn as the card-power section scrolls past ---- */
-  var powerCards = $$('.power .pc');
+  /* ---- slow card flip, starting only after the first two cards have passed ---- */
+  var powerCards = $('.power .pc');
+  var powersSection = $('#cards');
   var cardTurnFrame = 0;
   function updateCardTurns() {
     cardTurnFrame = 0;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !powersSection || powerCards.length < 3) return;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var sectionTop = powersSection.getBoundingClientRect().top + scrollY;
+    var sectionBottom = powersSection.getBoundingClientRect().bottom + scrollY;
+    var firstTwo = $('.power', powersSection).slice(0, 2);
+    var triggerY = firstTwo.length ? firstTwo[firstTwo.length - 1].getBoundingClientRect().bottom + scrollY : sectionTop;
+    var startY = Math.max(sectionTop, triggerY);
+    var endY = Math.max(startY + (window.innerHeight || 700) * 3.5, sectionBottom);
+    var progress = Math.max(0, Math.min(1, (scrollY - startY) / (endY - startY)));
+    var angle = progress * 360;
     powerCards.forEach(function (card) {
-      var rect = card.getBoundingClientRect();
-      var progress = (vh - rect.top) / (vh + rect.height);
-      var angle = Math.max(0, Math.min(1, progress)) * 360;
       card.style.setProperty('--scroll-turn', angle.toFixed(1) + 'deg');
     });
   }
