@@ -380,7 +380,27 @@ body{background:#050b2b}
 .i-pink{background:linear-gradient(145deg,#ff6bdf,#c51bea)}
 .i-cyan{background:linear-gradient(145deg,#4deaff,#087eea)}
 
-\n/* Gold play-and-win label: remove the green MK badge from the hero table card. */\n.scene-mark{color:#ffd54a!important;text-shadow:0 0 14px rgba(255,190,35,.28);letter-spacing:.17em}\n</style>
+\n/* Gold play-and-win label: remove the green MK badge from the hero table card. */\n.scene-mark{color:#ffd54a!important;text-shadow:0 0 14px rgba(255,190,35,.28);letter-spacing:.17em}\n
+/* Premium glass-and-gold table card: remove the remaining felt-green treatment. */
+.table-scene{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,198,67,.10),transparent 56%),
+    radial-gradient(ellipse at 50% 110%,rgba(0,0,0,.62),transparent 62%),
+    linear-gradient(145deg,rgba(20,25,48,.94),rgba(7,10,25,.94) 58%,rgba(13,15,30,.96));
+  border-color:rgba(255,207,103,.62);
+  box-shadow:0 35px 85px rgba(0,0,0,.5),0 0 28px rgba(255,190,65,.08),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 8px rgba(255,255,255,.025);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+.table-scene:before{border-color:rgba(255,211,126,.22)}
+.scene-grid{opacity:.08}
+.scene-glow{background:rgba(255,190,65,.12)}
+.scene-mark{color:#ffd54a!important;text-shadow:0 0 14px rgba(255,190,35,.28);letter-spacing:.17em}
+.scene-live{color:#f0dfb0}
+.scene-live i{background:#e8bd57;box-shadow:0 0 0 4px rgba(232,189,87,.14)}
+.scene-foot{color:#e4d7b3}
+.scene-chip{border-color:rgba(255,207,103,.34);background:rgba(7,10,25,.48);color:#f4dfad}
+</style>
 </head>
 <body id="top">
 
