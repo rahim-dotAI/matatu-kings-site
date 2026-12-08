@@ -154,9 +154,9 @@ h2{margin:0 0 14px;font-weight:900;font-style:italic;text-transform:uppercase;le
 .powers{display:grid;gap:clamp(14px,2.4vw,24px);grid-template-columns:repeat(2,1fr)}
 @media(min-width:720px){.powers{grid-template-columns:repeat(4,1fr)}}
 .power{text-align:left}
-.power .pc{width:min(100%,150px);margin:0 auto 14px;transition:transform .3s cubic-bezier(.2,.9,.3,1.4);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.power:hover .pc{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
-.power:nth-child(even):hover .pc{transform:translateY(-8px) rotate(3deg) scale(1.04)}
+.power .pc{width:min(100%,150px);margin:0 auto 14px;transition:transform .3s cubic-bezier(.2,.9,.3,1.4);transform:rotateY(var(--scroll-turn,0deg));transform-style:preserve-3d;will-change:transform;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.power:hover .pc{transform:translateY(-8px) rotateY(var(--scroll-turn,0deg)) rotate(-3deg) scale(1.04)}
+.power:nth-child(even):hover .pc{transform:translateY(-8px) rotateY(var(--scroll-turn,0deg)) rotate(3deg) scale(1.04)}
 .power .tag{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);white-space:nowrap;padding:3px 11px;border-radius:999px;font-weight:900;font-size:.8rem;color:#2b1a00;background:linear-gradient(180deg,var(--gold1),var(--gold3));box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .power h3{margin:18px 0 4px;font-size:1.05rem;font-weight:800;text-align:center}
 .power p{margin:0;color:var(--muted);font-size:.9rem;text-align:center}
@@ -446,10 +446,10 @@ body{background:#050b2b}
    <div class="table-scene">
     <div class="scene-grid" aria-hidden="true"></div><div class="scene-glow" aria-hidden="true"></div>
     <div class="scene-head"><span class="scene-mark">PLAY AND WIN</span><span class="scene-live"><i></i> THE TABLE IS OPEN</span></div>
-    <div class="coin-stack coin-stack-left" aria-hidden="true"><i>MK</i><i>MK</i><i>MK</i></div>
-    <div class="coin-stack coin-stack-right" aria-hidden="true"><i>MK</i><i>MK</i><i>MK</i></div>
+    <div class="coin-stack coin-stack-left" aria-hidden="true"><i>UGX</i><i>UGX</i><i>UGX</i></div>
+    <div class="coin-stack coin-stack-right" aria-hidden="true"><i>UGX</i><i>UGX</i><i>UGX</i></div>
     <div class="hero-cards" aria-hidden="true">
-     <div class="hero-card hero-card-back"><span class="back-seal">MK</span><small>MATATU KINGS</small></div>
+     <div class="hero-card hero-card-back"><span class="back-seal">UGX</span><small>MATATU KINGS</small></div>
      <div class="hero-card hero-card-left"><span class="hero-index">7 <b>♦</b></span><span class="hero-suit">♦</span><span class="hero-index bottom">7 <b>♦</b></span></div>
      <div class="hero-card hero-card-main"><span class="hero-index">A <b>♠</b></span><span class="hero-suit">♠</span><span class="hero-index bottom">A <b>♠</b></span></div>
      <div class="hero-card hero-card-right"><span class="hero-index">K <b>♥</b></span><span class="hero-suit">♥</span><span class="hero-index bottom">K <b>♥</b></span></div>
@@ -505,10 +505,10 @@ body{background:#050b2b}
    </div>
    <div class="deck-art" aria-hidden="true">
     <div class="deck-art-halo"></div>
-    <div class="deck-card deck-card-back"><b>MK</b><small>MATATU KINGS</small></div>
+    <div class="deck-card deck-card-back"><b>UGX</b><small>MATATU KINGS</small></div>
     <div class="deck-card deck-card-red"><span class="deck-corner">2 <b>♥</b></span><strong>♥</strong><span class="deck-corner bottom">2 <b>♥</b></span></div>
     <div class="deck-card deck-card-front"><span class="deck-corner">A <b>♠</b></span><strong>♠</strong><span class="deck-corner bottom">A <b>♠</b></span></div>
-    <div class="deck-coins"><i>MK</i><i>MK</i><i>MK</i></div>
+    <div class="deck-coins"><i>UGX</i><i>UGX</i><i>UGX</i></div>
     <span class="deck-stamp">DEAL<br>YOUR<br>WAY</span>
    </div>
   </div>
@@ -784,6 +784,29 @@ body{background:#050b2b}
       device.style.setProperty('--rx', (4 - y * 10).toFixed(2) + 'deg');
     });
     stage.addEventListener('pointerleave', function () { device.style.removeProperty('--ry'); device.style.removeProperty('--rx'); });
+  }
+
+  /* ---- card faces turn as the card-power section scrolls past ---- */
+  var powerCards = $('.power .pc');
+  var cardTurnFrame = 0;
+  function updateCardTurns() {
+    cardTurnFrame = 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    powerCards.forEach(function (card) {
+      var rect = card.getBoundingClientRect();
+      var progress = (vh * .52 - (rect.top + rect.height / 2)) / (vh * .72);
+      var angle = Math.max(-58, Math.min(58, progress * 58));
+      card.style.setProperty('--scroll-turn', angle.toFixed(1) + 'deg');
+    });
+  }
+  function requestCardTurnUpdate() {
+    if (!cardTurnFrame) cardTurnFrame = window.requestAnimationFrame(updateCardTurns);
+  }
+  if (powerCards.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', requestCardTurnUpdate, { passive: true });
+    window.addEventListener('resize', requestCardTurnUpdate);
+    updateCardTurns();
   }
 
   /* ---- reveal on scroll ---- */
