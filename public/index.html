@@ -410,12 +410,27 @@ body{background:#050b2b}
 .scene-live i{background:#e8bd57;box-shadow:0 0 0 4px rgba(232,189,87,.14)}
 .scene-foot{color:#e4d7b3}
 .scene-chip{border-color:rgba(255,207,103,.34);background:rgba(7,10,25,.48);color:#f4dfad}
+
+/* Gold download glow and card-and-coin page decoration */
+.btn-xl.btn-gold{box-shadow:0 0 0 1px rgba(255,225,142,.48),0 0 22px rgba(255,196,47,.5),0 0 54px rgba(255,174,0,.3),0 12px 32px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-xl.btn-gold:hover{box-shadow:0 0 0 1px rgba(255,232,164,.7),0 0 30px rgba(255,204,65,.68),0 0 72px rgba(255,174,0,.4),0 16px 38px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -3px 0 rgba(0,0,0,.16)}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#090d15,#111522 48%,#090d15)}
+.bg-card,.bg-coin{position:absolute;display:grid;place-items:center;user-select:none;opacity:.12;filter:drop-shadow(0 14px 24px rgba(0,0,0,.3))}
+.bg-card{width:clamp(68px,9vw,124px);aspect-ratio:5/7;border:1px solid rgba(255,215,130,.6);border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.015));color:#ffe29a;font:bold clamp(20px,3vw,34px)/1 Georgia,serif}
+.bg-card b{font-size:1.4em}
+.bg-card-one{top:14%;left:6%;transform:rotate(-18deg)}
+.bg-card-two{right:7%;top:58%;transform:rotate(17deg);color:#ffe29a}
+.bg-coin{width:clamp(44px,6vw,76px);aspect-ratio:1;border-radius:50%;border:3px double rgba(255,213,102,.7);background:radial-gradient(circle at 35% 30%,rgba(255,231,157,.22),rgba(179,121,17,.08) 65%);color:rgba(255,220,130,.85);font:800 clamp(9px,1.2vw,14px)/1 system-ui;letter-spacing:.04em}
+.bg-coin-one{top:30%;right:19%}
+.bg-coin-two{bottom:13%;left:23%;transform:rotate(-13deg)}
+.bg-coin-three{top:73%;right:35%;width:clamp(30px,4vw,52px);opacity:.08}
+@media(prefers-reduced-motion:reduce){.btn-xl.btn-gold{transition:none}}
 </style>
 </head>
 <body id="top">
 
 <a class="skip" href="#main">Skip to content</a>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><span class="bg-card bg-card-one">A <b>♠</b></span><span class="bg-card bg-card-two">K <b>♦</b></span><span class="bg-coin bg-coin-one">UGX</span><span class="bg-coin bg-coin-two">UGX</span><span class="bg-coin bg-coin-three">UGX</span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
  <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
  <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 1.5L20.5 12 12 22.5 3.5 12z"/></symbol>
@@ -435,7 +450,6 @@ body{background:#050b2b}
 
 <main id="main">
 <section class="hero" id="top">
- <div class="sparks" id="sparks" aria-hidden="true"></div>
  <div class="wrap">
   <div class="copy">
    <span class="eyebrow rv"><i class="dot"></i> Free to play &middot; Android</span>
@@ -757,18 +771,6 @@ body{background:#050b2b}
       toast('Download started. When it finishes, open the file and tap <b>Install</b>.<a href="#install">Install help</a>', 9000);
     });
   });
-
-  /* ---- sparkles ---- */
-  var sp = $('#sparks');
-  if (sp && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var colors = ['#f4d478', '#8fc58a', '#d7b15b', '#c58b55', '#f6e7b3', '#6f9c73'];
-    for (var i = 0; i < 26; i++) {
-      var el = document.createElement('i'), size = 4 + Math.random() * 7;
-      el.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;--s:' + size.toFixed(1) +
-        'px;--c:' + colors[i % colors.length] + ';--d:' + (3 + Math.random() * 4).toFixed(1) + 's;--delay:-' + (Math.random() * 6).toFixed(1) + 's';
-      sp.appendChild(el);
-    }
-  }
 
   /* ---- tilt the phone with the pointer (mouse only) ---- */
   var stage = $('#stage'), device = $('#device');
