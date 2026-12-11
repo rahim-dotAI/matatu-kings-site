@@ -443,6 +443,20 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;touch-action:pan-x pa
 @keyframes xmasSweep{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
 @keyframes xmasGlow{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.sp,.xmas-wrap::after{display:none!important}.xmas-wrap::before{animation:none;opacity:.7}}
+/* Ludo Stake Kings cross-promo */
+.ludo-promo{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:10px 20px 10px 12px;max-width:100%;border-radius:24px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,255,255,.04));border:1px solid rgba(255,215,0,.38);box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.ludo-promo:hover,.ludo-promo:focus-visible{transform:translateY(-2px);border-color:var(--gold2);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(255,215,0,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+.ludo-promo .plus{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,var(--gold1),var(--gold2) 50%,var(--gold3));box-shadow:0 4px 12px rgba(218,165,32,.45),inset 0 1px 0 rgba(255,255,255,.6);animation:plusPulse 2.4s ease-in-out infinite}
+.ludo-promo .plus::before,.ludo-promo .plus::after{content:"";position:absolute;left:50%;top:50%;background:#2b1a00;border-radius:3px;transform:translate(-50%,-50%)}
+.ludo-promo .plus::before{width:16px;height:4px}.ludo-promo .plus::after{width:4px;height:16px}
+.ludo-promo img{flex:none;width:72px;height:72px;border-radius:19px;box-shadow:0 8px 18px rgba(0,0,0,.55);transition:transform .25s ease}
+.ludo-promo:hover img{transform:scale(1.06) rotate(-2deg)}
+.ludo-promo .lp-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.ludo-promo small{color:var(--gold2);font-weight:800;letter-spacing:.14em;font-size:.68rem}
+.ludo-promo b{font-size:1.08rem;color:#fff;margin-top:2px}
+.ludo-promo em{font-style:normal;color:var(--muted);font-size:.84rem;margin-top:3px}
+@keyframes plusPulse{0%,100%{box-shadow:0 4px 12px rgba(218,165,32,.45),0 0 0 0 rgba(255,215,0,.45)}50%{box-shadow:0 4px 12px rgba(218,165,32,.45),0 0 0 9px rgba(255,215,0,0)}}
+@media(prefers-reduced-motion:reduce){.ludo-promo .plus{animation:none}.ludo-promo,.ludo-promo img{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -477,6 +491,11 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;touch-action:pan-x pa
     <a class="btn btn-gold btn-xl" href="#install" data-download download><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span>Download for Android<small>Android APK · <span data-version>v1.0.0</span><span data-size-wrap hidden> · <span data-size></span></span> · Free</small></span></a>
     <a class="btn btn-ghost" href="#install">How to install</a>
    </div>
+   <a class="ludo-promo rv" style="--d:.24s" href="https://www.ludostakekings.com/" target="_blank" rel="noopener" aria-label="For Ludo lovers: visit Ludo Stake Kings">
+    <span class="plus" aria-hidden="true"></span>
+    <img src="assets/ludo-stake-kings.webp" width="72" height="72" alt="Ludo Stake Kings logo" loading="lazy">
+    <span class="lp-text"><small>FOR LUDO LOVERS</small><b>Ludo Stake Kings</b><em>Play Ludo for cash &rarr;</em></span>
+   </a>
    <p class="cta-note ios-only">Matatu Kings is for <b>Android phones</b> for now. Open this page on an Android phone to download.</p>
    <p class="cta-note desk-only">On a computer? <b>Scan the QR code</b> at the bottom of this page with your phone.</p>
    <p class="cta-note fine-note rv" style="--d:.3s">When you download, we count it and record your IP address and basic device details, to prevent abuse and to see how many people use the app. <a data-legal="privacy" href="https://matatu-kings-legal.vercel.app/privacy">Privacy Policy</a></p>
