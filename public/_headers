@@ -13,3 +13,10 @@
 
 /config.json
   Cache-Control: no-cache
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+  Content-Type: application/xml
+
+/robots.txt
+  Cache-Control: public, max-age=3600
